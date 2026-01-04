@@ -1,0 +1,38 @@
+let coin = localStorage.getItem("coin");
+
+if (coin === null) {
+  coin = 100; // free bonus
+  localStorage.setItem("coin", coin);
+}
+
+document.getElementById("coin").innerText = coin;
+
+// SLOT GAME
+function spin() {
+  coin = parseInt(coin);
+
+  if (coin < 10) {
+    alert("No coins");
+    return;
+  }
+
+  let win = Math.random() < 0.5;
+
+  if (win) {
+    coin += 10;
+    document.getElementById("result").innerText = "🎉 Win +10";
+  } else {
+    coin -= 10;
+    document.getElementById("result").innerText = "❌ Lose -10";
+  }
+
+  localStorage.setItem("coin", coin);
+  document.getElementById("coin").innerText = coin;
+}
+
+// DICE GAME
+function dice() {
+  let roll = Math.floor(Math.random() * 6) + 1;
+  document.getElementById("diceResult").innerText =
+    "🎲 Dice Roll: " + roll;
+}

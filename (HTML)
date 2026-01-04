@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Games</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<h2>🎰 Slot Game</h2>
+<p>Coins: <span id="coin">0</span></p>
+
+<button onclick="spin()">SPIN</button>
+<p id="result"></p>
+
+<hr>
+
+<h2>🎲 Dice Game</h2>
+<button onclick="dice()">ROLL DICE</button>
+<p id="diceResult"></p>
+
+<script src="js/game.js"></script>
+</body>
+</html>
